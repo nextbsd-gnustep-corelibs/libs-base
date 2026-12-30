@@ -3352,13 +3352,16 @@ GSPrivateDefaultCStringEncoding()
 	      defEnc = NSISOLatin1StringEncoding;
 	    }
 	}
+      /* NextBSD: with no GNUSTEP_STRING_ENCODING the default is UTF-8,
+	 whatever the locale (nextbsd/nextbsd#1148).  It is the encoding
+	 NSFileManager gives file names and NSProcessInfo reads argv and the
+	 environment with, and file names are UTF-8 on NextBSD as on Darwin.
+	 Under the C locale ICU says US-ASCII, which fell back to ISO Latin-1
+	 here and garbled every non-Latin file name.  Android does the same
+	 in GSPrivateCStringEncoding(). */
       if (defEnc == GSUndefinedEncoding)
 	{
-	  defEnc = GSPrivateICUCStringEncoding();
-	}
-      if (defEnc == GSUndefinedEncoding)
-	{
-	  defEnc = NSISOLatin1StringEncoding;
+	  defEnc = NSUTF8StringEncoding;
 	}
       else if (GSPrivateIsEncodingSupported(defEnc) == NO)
 	{
